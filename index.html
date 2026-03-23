@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anand - Premium Life Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-actions">
+                <button id="btn-save-log" class="action-btn" title="Take a snapshot of today's progress">Save Day's Snapshot</button>
+                <button id="btn-export-csv" class="action-btn outline" title="Export all historical records as CSV for Google Sheets">Export CSV</button>
+            </div>
+            <h1><span class="dots">••••</span> ANAND — PREMIUM LIFE PLANNER <span class="dots">••••</span></h1>
+            <p class="subtitle">Time Discipline • Financial Growth • Creative Balance • Self-Mastery</p>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="daily">30 Day System</button>
+                <button class="tab-btn" data-tab="financial">Financial Tracker</button>
+            </nav>
+        </header>
+
+        <!-- Daily Planner View -->
+        <main id="daily" class="view active">
+            <!-- Top Section: Time Blocks -->
+            <div class="quad-grid">
+               <!-- Morning Routine -->
+               <div class="card time-block">
+                   <h2 class="card-header"><span class="icon">☾</span> Morning Routine</h2>
+                   <div class="task-list">
+                       <label class="task-item"><input type="checkbox" id="d_mt"> <span class="time">5:30–6:15</span> <span>Morning Temple <em>Prayer & Meditation</em></span></label>
+                       <label class="task-item"><input type="checkbox" id="d_sa"> <span class="time">6:15–6:45</span> <span>Silence & Awareness</span></label>
+                       <label class="task-item"><input type="checkbox" id="d_pt"> <span class="time">6:45–7:30</span> <span>Physical Training</span></label>
+                       <label class="task-item highlight"><input type="checkbox" id="d_dw1"> <span class="time">8:00–9:00</span> <span>Deep Work Block 1</span></label>
+                   </div>
+               </div>
+               
+               <!-- Midday Execution -->
+               <div class="card time-block">
+                   <h2 class="card-header"><span class="icon">☀</span> Midday Execution</h2>
+                   <div class="task-list">
+                       <label class="task-item"><input type="checkbox" id="d_cw"> <span class="time">9:00–1:00</span> <span>Core Work</span></label>
+                       <label class="task-item"><input type="checkbox" id="d_lr"> <span class="time">1:00–2:00</span> <span>Lunch & Rest</span></label>
+                   </div>
+               </div>
+
+               <!-- Afternoon Growth -->
+               <div class="card time-block">
+                   <h2 class="card-header"><span class="icon">⌂</span> Afternoon Growth</h2>
+                   <div class="task-list">
+                       <label class="task-item highlight"><input type="checkbox" id="d_dw2"> <span class="time">2:00–4:00</span> <span>Deep Work Block 2 <em>Day 1: Dara Projects</em></span></label>
+                       <label class="task-item"><input type="checkbox" id="d_cl"> <span class="time">5:00–6:00</span> <span>Creative / Learning</span></label>
+                   </div>
+               </div>
+
+               <!-- Evening Alignment -->
+               <div class="card time-block">
+                   <h2 class="card-header"><span class="icon">☾</span> Evening Alignment</h2>
+                   <div class="task-list">
+                       <label class="task-item"><input type="checkbox" id="d_et"> <span class="time">6:00–6:30</span> <span>Evening Temple <em>Gratitude & Reflection</em></span></label>
+                       <label class="task-item"><input type="checkbox" id="d_st"> <span class="time">6:30–7:30</span> <span>Social / Family Time</span></label>
+                       <label class="task-item"><input type="checkbox" id="d_rw"> <span class="time">8:00–9:00</span> <span>Reflection & Writing</span></label>
+                       <label class="task-item"><input type="checkbox" id="d_sl"> <span class="time">10:00</span> <span>Sleep</span></label>
+                   </div>
+               </div>
+            </div>
+
+            <!-- Middle Section: Trackers -->
+            <div class="tri-grid">
+               <!-- Daily Tracking -->
+               <div class="card">
+                   <h2 class="card-header">Daily Tracking</h2>
+                   <table class="tracking-table">
+                       <thead>
+                           <tr><th>Time</th><th>Task</th><th>✓/✗</th><th>Delay</th></tr>
+                       </thead>
+                       <tbody id="daily-tracking-rows">
+                           <!-- JS will populate 5 rows -->
+                       </tbody>
+                   </table>
+               </div>
+
+               <!-- Habit Score -->
+               <div class="card">
+                   <h2 class="card-header">Habit Score</h2>
+                   <div class="task-list habits">
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_mt"> <span>Morning Temple</span></label>
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_wo"> <span>Workout</span></label>
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_dw1"> <span>Deep Work 1</span></label>
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_dw2"> <span>Deep Work 2</span></label>
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_cr"> <span>Creative</span></label>
+                       <label class="task-item"><input type="checkbox" class="habit-check" id="h_et"> <span>Evening Temple</span></label>
+                   </div>
+                   <div class="score-display">Score: <span id="habit-total">0</span> / 6</div>
+               </div>
+
+               <!-- Punctuality & Creative -->
+               <div class="col-pile">
+                   <div class="card compact">
+                       <h2 class="card-header">Punctuality Check</h2>
+                       <div class="task-list punctuality">
+                           <label class="task-item"><input type="checkbox" id="p_start"> <span>Started on time?</span></label>
+                           <label class="task-item"><input type="checkbox" id="p_sched"> <span>Followed schedule?</span></label>
+                       </div>
+                       <div class="stats-row mt-2">
+                           <span>Today <input type="text" id="p_today" class="input-inline short">%</span>
+                           <span>Week <input type="text" id="p_week" class="input-inline short">%</span>
+                       </div>
+                   </div>
+                   
+                   <div class="card compact mt-2">
+                       <h2 class="card-header">Creative Tracker</h2>
+                       <div class="mt-1">
+                           <label>Focus: <input type="text" id="cr_focus" class="input-line" placeholder="Drawing / Guitar"></label>
+                       </div>
+                       <div class="mt-1">
+                           <label>Duration: <input type="text" id="cr_dur" class="input-line short"> mins</label>
+                       </div>
+                   </div>
+               </div>
+            </div>
+
+            <!-- Bottom Section: Gratitude -->
+            <div class="card gratitude-card mt-2">
+               <div class="gratitude-header">
+                   <span class="flower-icon">🪷</span>
+                   <h2 class="decorative-header">Gratitude Practice</h2>
+                   <span class="flower-icon">🪷</span>
+               </div>
+               <p class="section-desc">Today, I am grateful for...</p>
+               <ol class="gratitude-list">
+                   <li><input type="text" id="g1" class="input-line full"></li>
+                   <li><input type="text" id="g2" class="input-line full"></li>
+                   <li><input type="text" id="g3" class="input-line full"></li>
+               </ol>
+            </div>
+        </main>
+
+        <!-- Financial Tracker View -->
+        <main id="financial" class="view">
+            <!-- Financial Tracker Top -->
+            <div class="quad-grid financial-top">
+                <!-- Left Column -->
+                <div class="fin-col">
+                    <div class="card">
+                        <h2 class="card-header"><span class="icon">🎯</span> Monthly Income Goal</h2>
+                        <div class="form-group">
+                            <label>Target Income (₹): <input type="number" id="f_target_inc" class="input-line full"></label>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Income (₹): <input type="number" id="f_current_inc" class="input-line full"></label>
+                        </div>
+                        <div class="form-group gap-group">
+                            <label>Gap (₹): <input type="number" id="f_gap_inc" class="input-line full" readonly></label>
+                        </div>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">📈</span> Weekly Income Tracking</h2>
+                        <table class="tracking-table">
+                            <thead>
+                                <tr><th>Week</th><th>Target</th><th>Achieved</th><th>Source</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Week 1</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 2</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 3</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 4</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">⚡</span> Daily Money Action</h2>
+                        <p class="section-desc">Did I do income-generating work today?</p>
+                        <p class="mt-1">What did I do? <input type="text" id="f_money_act" class="input-line full"></p>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">📊</span> Weekly System</h2>
+                        <div class="task-list pl-1">
+                            <label>• Deep Work: <input type="number" id="w_dw" class="input-line short center"> / 14</label>
+                            <label>• Workout: <input type="number" id="w_wo" class="input-line short center"> / 7</label>
+                            <label>• Creative: <input type="number" id="w_cr" class="input-line short center"> / 5</label>
+                            <label>• Temple: <input type="number" id="w_te" class="input-line short center"> / 14</label>
+                            <p class="mt-1"><strong>• Avg Score: <input type="number" id="w_avg" class="input-line short center" readonly> / 8</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="fin-col">
+                    <div class="card">
+                        <h2 class="card-header"><span class="icon">📈</span> Weekly Income Tracking</h2>
+                        <table class="tracking-table">
+                            <thead>
+                                <tr><th>Week</th><th>Target</th><th>Achieved</th><th>Source</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Week 1</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 2</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 3</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Week 4</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">💼</span> Income Sources Tracker</h2>
+                        <table class="tracking-table">
+                            <thead>
+                                <tr><th>Source</th><th>Expected</th><th>Actual</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Freelance</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Job</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Side Projects</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                                <tr><td>Other</td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td><td><input type="text" class="input-inline"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">💰</span> Financial Review</h2>
+                        <div class="task-list form-group pl-1">
+                            <label>• Income generated this week: ₹ <input type="number" class="input-line"></label>
+                            <label>• What worked: <input type="text" class="input-line full"></label>
+                            <label>• What didn't: <input type="text" class="input-line full"></label>
+                        </div>
+                    </div>
+
+                    <div class="card mt-2">
+                        <h2 class="card-header"><span class="icon">💰</span> Financial Review</h2>
+                        <div class="task-list form-group pl-1">
+                            <label>• Income generated this week: ₹ <input type="number" class="input-line"></label>
+                            <label>• What worked: <input type="text" class="input-line full"></label>
+                            <label>• What didn't: <input type="text" class="input-line full"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
